@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Diagnostic technique, par Yelema</title>
+<meta name="description" content="Cinq minutes pour décrire vos logiciels, vos accès et vos règles de sécurité avant l'installation des Experts IA Yelema.">
+<link rel="icon" href="assets/logo/yelema-icon.png">
+<style>
+@font-face{font-family:'Space Grotesk';font-weight:300 700;font-display:swap;src:url('assets/fonts/SpaceGrotesk-Variable.woff2') format('woff2')}
+@font-face{font-family:'Funnel Display';font-weight:300 800;font-display:swap;src:url('assets/fonts/FunnelDisplay-Variable.woff2') format('woff2')}
+:root{
+  --indigo:#301667;--violet:#8D68FA;--violet-deep:#4A299C;--lav:#C5C4FF;--lavp:#E0E1FF;
+  --lilac:#F3EFFE;--lilac2:#EFE9FF;--bleu:#2E4EC4;--corail:#E4765A;--ink:#241A3A;--muted:#6B6580;--grey2:#938DA8;--line:#ECE8FA;
+  --green:#22A45D;--grad:linear-gradient(135deg,#2E4EC4,#8D68FA);
+  --hero:linear-gradient(160deg,#FFFFFF 0%,#F3EFFE 50%,#E0E1FF 100%);
+  --sh:0 1px 2px rgba(48,22,103,.05),0 8px 24px rgba(48,22,103,.06);--sh2:0 2px 4px rgba(48,22,103,.05),0 18px 44px rgba(48,22,103,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Funnel Display',system-ui,sans-serif;color:var(--ink);background:#F8F7FC;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3,h4,.sg{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em}
+button{font:inherit;cursor:pointer;color:inherit}
+.ic{display:inline-block;width:22px;height:22px;flex:0 0 auto}
+.ic svg{width:100%;height:100%;display:block}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.eyebrow{font-family:'Space Grotesk';font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--violet)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:16px;height:64px}
+.top img.logo{height:26px}
+.prog{flex:1;height:8px;border-radius:999px;background:var(--lilac2);overflow:hidden;max-width:420px;margin-left:auto}
+.prog i{display:block;height:100%;width:0;background:var(--grad);border-radius:999px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.stepn{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.screen{display:none;padding:36px 0 60px;min-height:calc(100vh - 64px)}
+.screen.on{display:block;animation:enter .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.q-ic{width:52px;height:52px;border-radius:16px;background:var(--grad);display:grid;place-items:center;color:#fff;box-shadow:0 10px 24px rgba(141,104,250,.35)}
+.q-ic .ic{width:26px;height:26px}
+.screen h2{font-size:32px;color:var(--indigo);margin:14px 0 6px;line-height:1.1}
+.lede{color:var(--muted);font-size:17px;margin:0 0 24px;max-width:640px}
+.sub{flex-wrap:wrap;font-family:'Space Grotesk';font-weight:600;color:var(--indigo);font-size:18px;margin:28px 0 12px;display:flex;align-items:center;gap:10px}
+.sub small{flex-basis:100%;font-family:'Funnel Display';font-weight:400;color:var(--muted);font-size:14px}
+/* accueil */
+.hero{background:var(--hero);border-bottom:1px solid var(--line);border-radius:0 0 40px 40px;padding:44px 0 56px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;bottom:-110px;width:380px;height:380px;background:url('assets/site-pattern-3.svg') no-repeat center/contain;opacity:.12}
+.hero h1{font-size:50px;line-height:1.04;margin:12px 0 16px;color:var(--indigo);max-width:640px}
+.hero h1 em{font-style:normal;color:var(--corail)}
+.hero p{color:#4A4560;font-size:19px;margin:0 0 26px;max-width:560px}
+.perks{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 30px}
+.perks > span{display:flex;align-items:center;gap:8px;color:var(--indigo);font-weight:500;font-size:15px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 12px rgba(48,22,103,.06);padding:8px 14px;border-radius:999px}
+.perks .ic{width:18px;height:18px;color:var(--violet)}
+.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.etape{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--sh)}
+.etape .chip{width:44px;height:44px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center}
+.etape b{display:block;font-family:'Space Grotesk';font-size:18px;color:var(--indigo);margin-top:12px}
+.etape p{color:var(--muted);font-size:15px;margin:4px 0 0}
+/* cartes */
+.cards{display:grid;gap:12px}
+.c4{grid-template-columns:repeat(4,1fr)}.c3{grid-template-columns:repeat(3,1fr)}.c2{grid-template-columns:repeat(2,1fr)}
+.card{position:relative;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:transform .18s,box-shadow .18s,border-color .18s,background .18s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:#D9CCFD}
+.card:active{transform:scale(.98)}
+.card .chip{width:44px;height:44px;border-radius:14px;background:var(--lavp);color:var(--violet);display:grid;place-items:center;transition:all .2s}
+.card .lg{width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.card .lg img{width:28px;height:28px;object-fit:contain}
+.card .av{width:52px;height:52px;border-radius:999px;object-fit:cover;box-shadow:0 2px 8px rgba(30,16,80,.18)}
+.card .t{font-family:'Space Grotesk';font-weight:600;color:var(--indigo);line-height:1.2}
+.card .s{font-size:13px;color:var(--muted)}
+.card .tick{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:999px;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff;transition:all .2s}
+.card .tick .ic{width:14px;height:14px;opacity:0}
+.card.sel{border-color:var(--violet);background:linear-gradient(180deg,#fff,var(--lilac));box-shadow:0 14px 34px rgba(141,104,250,.22)}
+.card.sel .chip{background:var(--grad);color:#fff}
+.card.sel .tick{background:var(--violet);border-color:var(--violet);animation:pop .3s}
+.card.sel .tick .ic{opacity:1}
+@keyframes pop{50%{transform:scale(1.3)}}
+.row-card{flex-direction:row;align-items:center;gap:14px}
+.row-card .tx{flex:1;padding-right:26px}
+/* pastilles d'outils */
+.logos{display:flex;flex-wrap:wrap;gap:10px}
+.logo-b{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px 7px 8px;font-size:15px;transition:all .15s}
+.logo-b img{width:26px;height:26px;object-fit:contain}
+.logo-b .ic{width:22px;height:22px;color:var(--violet)}
+.logo-b:hover{border-color:#D9CCFD}
+.logo-b.on{border-color:var(--violet);background:var(--lilac);box-shadow:0 6px 16px rgba(141,104,250,.2)}
+.addrow{display:flex;gap:8px;margin-top:12px;max-width:420px}
+.addrow input{flex:1}
+/* champs */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px 16px;display:flex;flex-direction:column;gap:2px;transition:border-color .18s,box-shadow .18s}
+.fld.full{grid-column:1/-1}
+.fld:focus-within{border-color:var(--violet);box-shadow:0 0 0 4px rgba(141,104,250,.15)}
+.fld label{font-size:12px;font-weight:600;color:var(--grey2);text-transform:uppercase;letter-spacing:.08em}
+.fld input,.fld textarea{display:block;width:100%;border:0;outline:0;font:inherit;font-size:16px;color:var(--ink);background:none;padding:4px 0;resize:vertical}
+.fld.bad{border-color:var(--corail);box-shadow:0 0 0 4px rgba(228,118,90,.15)}
+.mini-in{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:11px 18px;font:inherit;outline:0}
+.mini-in:focus{border-color:var(--violet)}
+.reveal{margin-top:14px;display:none}.reveal.on{display:block;animation:enter .3s}
+/* liste à préparer */
+.prep{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:6px 18px;box-shadow:var(--sh)}
+.pi{display:flex;gap:14px;align-items:flex-start;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0;text-align:left}
+.pi:last-child{border-bottom:0}
+.pi .box{flex:0 0 26px;height:26px;border-radius:8px;border:1.5px solid #D3CBF3;display:grid;place-items:center;color:#fff;margin-top:2px;transition:all .2s}
+.pi .box .ic{width:15px;height:15px;opacity:0}
+.pi.on .box{background:var(--green);border-color:var(--green)}.pi.on .box .ic{opacity:1}
+.pi .tx b{display:block;font-weight:600;color:var(--indigo)}
+.pi .tx span{display:block;font-size:14px;color:var(--muted)}
+.pi .who{display:flex;margin-left:auto;flex:0 0 auto}
+.pi .who img{width:28px;height:28px;border-radius:999px;object-fit:cover;border:2px solid #fff;margin-left:-8px}
+.pi a{color:var(--violet-deep);font-weight:600}
+.legend{font-size:14px;color:var(--muted);margin:10px 2px 0}
+/* participants */
+.people{display:grid;gap:10px}
+.person{display:grid;grid-template-columns:1fr 1fr 40px;gap:10px;align-items:center}
+.person .fld{padding:8px 14px}
+.rm{width:40px;height:40px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--muted);display:grid;place-items:center}
+.rm:hover{border-color:var(--corail);color:var(--corail)}
+.rm .ic{width:16px;height:16px}
+.addp{margin-top:10px;background:none;border:1.5px dashed #D9CCFD;border-radius:999px;padding:9px 18px;color:var(--violet-deep);font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.addp .ic{width:16px;height:16px}
+.tasks{display:grid;gap:10px}
+.task{display:flex;align-items:center;gap:12px}
+.task .n{flex:0 0 36px;height:36px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700}
+.task .fld{flex:1}
+/* navigation */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px}
+.btn{border:0;border-radius:999px;padding:15px 28px;font-weight:600;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:transform .18s,box-shadow .18s,opacity .2s}
+.btn .ic{width:18px;height:18px}
+.btn-p{background:var(--grad);color:#fff;box-shadow:0 10px 26px rgba(141,104,250,.4)}
+.btn-p:hover{transform:translateY(-2px)}
+.btn-p:disabled{opacity:.5;cursor:wait;transform:none}
+.btn-g{background:#fff;border:1.5px solid var(--line);color:var(--indigo)}
+.btn-g:hover{border-color:var(--violet);color:var(--violet)}
+.btn-big{padding:18px 34px;font-size:18px}
+.err{color:var(--corail);font-size:14.5px;min-height:20px;margin-top:12px;font-weight:600}
+/* fin */
+.done{text-align:center;padding-top:50px}
+.done .ok{width:88px;height:88px;border-radius:999px;background:var(--grad);color:#fff;display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 16px 40px rgba(141,104,250,.4);animation:pop .5s}
+.done .ok .ic{width:44px;height:44px}
+.done h2{font-size:38px}
+.done .lede{margin:0 auto 26px}
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left;margin-top:24px}
+.next .etape b{margin-top:10px}
+.remind{margin:22px auto 0;max-width:620px;text-align:left;background:#fff;border:1.5px dashed #D9CCFD;border-radius:20px;padding:16px 20px}
+.remind b{font-family:'Space Grotesk';color:var(--indigo)}
+.remind ul{margin:8px 0 0;padding-left:20px;color:#4A4560;font-size:15px}
+footer{padding:20px;text-align:center;color:var(--grey2);font-size:13px}
+@media (max-width:760px){.c4{grid-template-columns:repeat(2,1fr)}.c3{grid-template-columns:1fr}.etapes,.next{grid-template-columns:1fr}.hero h1{font-size:36px}.form{grid-template-columns:1fr}.person{grid-template-columns:1fr 40px}.person .fld:nth-child(2){grid-column:1}.screen h2{font-size:26px}.q-ic{display:none}.stepn{display:none}.prog{max-width:none}}
+@media (max-width:420px){.c4{grid-template-columns:1fr 1fr;gap:8px}.card{padding:12px}.card .s{display:none}}
+
+/* diagnostic technique (2/12/26) */
+.envoye{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;color:var(--indigo)}
+.envoye .ic{width:18px;height:18px;color:var(--violet)}
+.cat{margin-top:22px}
+.cat-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.cat-h b{font-family:'Space Grotesk';font-size:17px;color:var(--indigo)}
+.cat-h span{font-size:14px;color:var(--muted)}
+.logo-b .gen{width:26px;height:26px;border-radius:8px;background:var(--lavp);color:var(--violet);display:grid;place-items:center}
+.logo-b .gen .ic{width:16px;height:16px}
+.addrow.small{margin-top:10px}
+.addrow input{min-width:0}
+.aucun{margin-top:18px}
+.details{margin-top:26px;display:grid;gap:10px}
+.det-h{font-family:'Space Grotesk';font-weight:600;color:var(--indigo);font-size:18px;margin:0}
+.det-h small{display:block;font-family:'Funnel Display';font-weight:400;color:var(--muted);font-size:14px;margin-top:2px}
+.det{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:200px 1fr 1fr;gap:14px;align-items:center}
+.det.manque{border-color:var(--corail);box-shadow:0 0 0 4px rgba(228,118,90,.15)}
+.det-n{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:600;color:var(--indigo)}
+.det-n img{width:28px;height:28px;object-fit:contain}
+.det-n .gen{width:28px;height:28px;border-radius:8px;background:var(--lavp);color:var(--violet);display:grid;place-items:center}.det-n .gen .ic{width:16px;height:16px}
+.det-n small{display:block;font-family:'Funnel Display';font-weight:400;font-size:12.5px;color:var(--muted)}
+.seg-w label{display:block;font-size:12px;font-weight:600;color:var(--grey2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;transition:all .15s}
+.seg button:hover{border-color:#D9CCFD}
+.seg button.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.note-i{display:flex;gap:12px;align-items:flex-start;margin-top:22px;background:var(--lilac);border:1.5px solid #E2D8FD;border-radius:18px;padding:14px 18px;color:var(--indigo);font-size:15.5px}
+.note-i .ic{color:var(--violet);margin-top:1px}
+.note-i b{font-weight:700}
+.dots{display:flex;gap:4px}.dots i{width:9px;height:9px;border-radius:999px;background:var(--lavp)}.dots i.f{background:var(--violet)}
+.card.sel .dots i.f{background:var(--violet-deep)}
+.recap{display:grid;gap:12px}
+.rc{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:var(--sh)}
+.rc-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rc-h .chip{width:34px;height:34px;border-radius:11px;background:var(--lavp);color:var(--violet);display:grid;place-items:center}.rc-h .chip .ic{width:18px;height:18px}
+.rc-h b{font-family:'Space Grotesk';color:var(--indigo);font-size:17px;flex:1}
+.rc-h button{background:none;border:0;color:var(--violet-deep);font-weight:600;font-size:14.5px;display:inline-flex;align-items:center;gap:6px;padding:4px}
+.rc-h button .ic{width:15px;height:15px}
+.rc dl{margin:0;display:grid;grid-template-columns:220px 1fr;gap:6px 14px;font-size:15px}
+.rc dt{color:var(--muted)}.rc dd{margin:0;color:var(--ink)}
+@media (max-width:760px){.det{grid-template-columns:1fr;gap:10px}.rc dl{grid-template-columns:1fr;gap:2px}.rc dd{margin-bottom:8px}.envoye{border-radius:16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap in"><img class="logo" src="assets/logo/yelema-logo.png" alt="Yelema"><span class="stepn" id="stepn"></span><div class="prog"><i id="bar"></i></div></div></header>
+<main class="wrap" id="app"></main>
+<footer>Yelema, l'IA pour l'Afrique.  |  contact@yelema.ai</footer>
+<script>window.ICONES={"arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "arrow-up-right": "<path d=\"M7 7h10v10\" /> <path d=\"M7 17 17 7\" />", "banknote": "<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> <path d=\"M6 12h.01M18 12h.01\" />", "book-open": "<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />", "brain-circuit": "<path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\" /> <path d=\"M9 13a4.5 4.5 0 0 0 3-4\" /> <path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\" /> <path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\" /> <path d=\"M6 18a4 4 0 0 1-1.967-.516\" /> <path d=\"M12 13h4\" /> <path d=\"M12 18h6a2 2 0 0 1 2 2v1\" /> <path d=\"M12 8h8\" /> <path d=\"M16 8V5a2 2 0 0 1 2-2\" /> <circle cx=\"16\" cy=\"13\" r=\".5\" /> <circle cx=\"18\" cy=\"3\" r=\".5\" /> <circle cx=\"20\" cy=\"21\" r=\".5\" /> <circle cx=\"20\" cy=\"8\" r=\".5\" />", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "building-2": "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\" /> <path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\" /> <path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\" /> <path d=\"M10 6h4\" /> <path d=\"M10 10h4\" /> <path d=\"M10 14h4\" /> <path d=\"M10 18h4\" />", "building": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\" /> <path d=\"M9 22v-4h6v4\" /> <path d=\"M8 6h.01\" /> <path d=\"M16 6h.01\" /> <path d=\"M12 6h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M16 10h.01\" /> <path d=\"M16 14h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M8 14h.01\" />", "calculator": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" /> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" /> <path d=\"M16 10h.01\" /> <path d=\"M12 10h.01\" /> <path d=\"M8 10h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M8 18h.01\" />", "calendar-check": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"m9 16 2 2 4-4\" />", "calendar": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" />", "chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"M18 17V9\" /> <path d=\"M13 17V5\" /> <path d=\"M8 17v-3\" />", "chart-line": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"m19 9-5 5-4-4-3 3\" />", "chart-pie": "<path d=\"M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z\" /> <path d=\"M21.21 15.89A10 10 0 1 1 8 2.83\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "chevron-up": "<path d=\"m18 15-6-6-6 6\" />", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <polyline points=\"12 6 12 12 16 14\" />", "compass": "<path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" /> <circle cx=\"12\" cy=\"12\" r=\"10\" />", "cpu": "<rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\" /> <rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\" /> <path d=\"M15 2v2\" /> <path d=\"M15 20v2\" /> <path d=\"M2 15h2\" /> <path d=\"M2 9h2\" /> <path d=\"M20 15h2\" /> <path d=\"M20 9h2\" /> <path d=\"M9 2v2\" /> <path d=\"M9 20v2\" />", "crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" /> <path d=\"M5 21h14\" />", "database": "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" /> <path d=\"M3 5V19A9 3 0 0 0 21 19V5\" /> <path d=\"M3 12A9 3 0 0 0 21 12\" />", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"7 10 12 15 17 10\" /> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />", "factory": "<path d=\"M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" /> <path d=\"M17 18h1\" /> <path d=\"M12 18h1\" /> <path d=\"M7 18h1\" />", "file-pen-line": "<path d=\"m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2\" /> <path d=\"M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" /> <path d=\"M8 18h1\" />", "file-text": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />", "files": "<path d=\"M20 7h-3a2 2 0 0 1-2-2V2\" /> <path d=\"M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z\" /> <path d=\"M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8\" />", "flag": "<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\" /> <line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\" />", "folder-search": "<path d=\"M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1\" /> <path d=\"m21 21-1.9-1.9\" /> <circle cx=\"17\" cy=\"17\" r=\"3\" />", "gauge": "<path d=\"m12 14 4-4\" /> <path d=\"M3.34 19a10 10 0 1 1 17.32 0\" />", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" />", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> <path d=\"M22 10v6\" /> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "grip-vertical": "<circle cx=\"9\" cy=\"12\" r=\"1\" /> <circle cx=\"9\" cy=\"5\" r=\"1\" /> <circle cx=\"9\" cy=\"19\" r=\"1\" /> <circle cx=\"15\" cy=\"12\" r=\"1\" /> <circle cx=\"15\" cy=\"5\" r=\"1\" /> <circle cx=\"15\" cy=\"19\" r=\"1\" />", "hand-coins": "<path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\" /> <path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" /> <path d=\"m2 16 6 6\" /> <circle cx=\"16\" cy=\"9\" r=\"2.9\" /> <circle cx=\"6\" cy=\"5\" r=\"3\" />", "hard-hat": "<path d=\"M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5\" /> <path d=\"M14 6a6 6 0 0 1 6 6v3\" /> <path d=\"M4 15v-3a6 6 0 0 1 6-6\" /> <rect x=\"2\" y=\"15\" width=\"20\" height=\"4\" rx=\"1\" />", "hash": "<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\" /> <line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\" /> <line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\" /> <line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\" />", "headset": "<path d=\"M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z\" /> <path d=\"M21 16v2a4 4 0 0 1-4 4h-5\" />", "heart-handshake": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" /> <path d=\"M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66\" /> <path d=\"m18 15-2-2\" /> <path d=\"m15 18-2-2\" />", "heart-pulse": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" /> <path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\" />", "hotel": "<path d=\"M10 22v-6.57\" /> <path d=\"M12 11h.01\" /> <path d=\"M12 7h.01\" /> <path d=\"M14 15.43V22\" /> <path d=\"M15 16a5 5 0 0 0-6 0\" /> <path d=\"M16 11h.01\" /> <path d=\"M16 7h.01\" /> <path d=\"M8 11h.01\" /> <path d=\"M8 7h.01\" /> <rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"2\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "key-round": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" /> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "landmark": "<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" /> <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" /> <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" /> <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" /> <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" /> <polygon points=\"12 2 20 7 4 7\" />", "layers": "<path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\" /> <path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\" /> <path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\" />", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />", "list-checks": "<path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" /> <path d=\"M13 6h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 18h8\" />", "loader-circle": "<path d=\"M21 12a9 9 0 1 1-6.219-8.56\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "mail": "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" /> <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" />", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\" /> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\" />", "message-circle": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" />", "message-square-text": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\" /> <path d=\"M13 8H7\" /> <path d=\"M17 12H7\" />", "microscope": "<path d=\"M6 18h8\" /> <path d=\"M3 22h18\" /> <path d=\"M14 22a7 7 0 1 0 0-14h-1\" /> <path d=\"M9 14h2\" /> <path d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\" /> <path d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\" />", "package": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /> <path d=\"M12 22V12\" /> <path d=\"m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7\" /> <path d=\"m7.5 4.27 9 5.15\" />", "palette": "<circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z\" />", "party-popper": "<path d=\"M5.8 11.3 2 22l10.7-3.79\" /> <path d=\"M4 3h.01\" /> <path d=\"M22 8h.01\" /> <path d=\"M15 2h.01\" /> <path d=\"M22 20h.01\" /> <path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\" /> <path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\" /> <path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\" /> <path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\" />", "pen-tool": "<path d=\"M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z\" /> <path d=\"m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18\" /> <path d=\"m2.3 2.3 7.286 7.286\" /> <circle cx=\"11\" cy=\"11\" r=\"2\" />", "pencil-line": "<path d=\"M12 20h9\" /> <path d=\"M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z\" /> <path d=\"m15 5 3 3\" />", "piggy-bank": "<path d=\"M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z\" /> <path d=\"M2 9v1c0 1.1.9 2 2 2h1\" /> <path d=\"M16 11h.01\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />", "radar": "<path d=\"M19.07 4.93A10 10 0 0 0 6.99 3.34\" /> <path d=\"M4 6h.01\" /> <path d=\"M2.29 9.62A10 10 0 1 0 21.31 8.35\" /> <path d=\"M16.24 7.76A6 6 0 1 0 8.23 16.67\" /> <path d=\"M12 18h.01\" /> <path d=\"M17.99 11.66A6 6 0 0 1 15.77 16.67\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> <path d=\"m13.41 10.59 5.66-5.66\" />", "receipt-text": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" /> <path d=\"M14 8H8\" /> <path d=\"M16 12H8\" /> <path d=\"M13 16H8\" />", "receipt": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" /> <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" /> <path d=\"M12 17.5v-11\" />", "repeat": "<path d=\"m17 2 4 4-4 4\" /> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /> <path d=\"m7 22-4-4 4-4\" /> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />", "rocket": "<path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z\" /> <path d=\"m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\" /> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0\" /> <path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" />", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" />", "scale": "<path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\" /> <path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\" /> <path d=\"M7 21h10\" /> <path d=\"M12 3v18\" /> <path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\" />", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />", "send": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /> <path d=\"m21.854 2.147-10.94 10.939\" />", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />", "ship": "<path d=\"M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" /> <path d=\"M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76\" /> <path d=\"M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6\" /> <path d=\"M12 10v4\" /> <path d=\"M12 2v3\" />", "shopping-basket": "<path d=\"m15 11-1 9\" /> <path d=\"m19 11-4-7\" /> <path d=\"M2 11h20\" /> <path d=\"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4\" /> <path d=\"M4.5 15.5h15\" /> <path d=\"m5 11 4-7\" /> <path d=\"m9 11 1 9\" />", "shopping-cart": "<circle cx=\"8\" cy=\"21\" r=\"1\" /> <circle cx=\"19\" cy=\"21\" r=\"1\" /> <path d=\"M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12\" />", "smile": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\" /> <line x1=\"9\" x2=\"9.01\" y1=\"9\" y2=\"9\" /> <line x1=\"15\" x2=\"15.01\" y1=\"9\" y2=\"9\" />", "sparkles": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" />", "store": "<path d=\"m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7\" /> <path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\" /> <path d=\"M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4\" /> <path d=\"M2 7h20\" /> <path d=\"M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7\" />", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "timer": "<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /> <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /> <circle cx=\"12\" cy=\"14\" r=\"8\" />", "trending-up": "<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" /> <polyline points=\"16 7 22 7 22 13\" />", "truck": "<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" /> <path d=\"M15 18H9\" /> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" /> <circle cx=\"17\" cy=\"18\" r=\"2\" /> <circle cx=\"7\" cy=\"18\" r=\"2\" />", "user-check": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <polyline points=\"16 11 18 13 22 9\" />", "user-search": "<circle cx=\"10\" cy=\"7\" r=\"4\" /> <path d=\"M10.3 15H7a4 4 0 0 0-4 4v2\" /> <circle cx=\"17\" cy=\"17\" r=\"3\" /> <path d=\"m21 21-1.9-1.9\" />", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "wheat": "<path d=\"M2 22 16 8\" /> <path d=\"M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z\" /> <path d=\"M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z\" /> <path d=\"M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z\" /> <path d=\"M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z\" /> <path d=\"M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z\" /> <path d=\"M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z\" /> <path d=\"M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z\" />", "workflow": "<rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M7 11v4a2 2 0 0 0 2 2h4\" /> <rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\" />", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "zap": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" />", "smartphone": "<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\" /><path d=\"M12 18h.01\" />", "monitor": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" /><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" />", "clipboard-list": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"M12 11h4\" /> <path d=\"M12 16h4\" /> <path d=\"M8 11h.01\" /> <path d=\"M8 16h.01\" />", "cloud": "<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\" />", "link": "<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\" /> <path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\" />", "network": "<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" /> <rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" /> <rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\" /> <path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\" /> <path d=\"M12 12V8\" />", "plug": "<path d=\"M12 22v-5\" /> <path d=\"M9 8V2\" /> <path d=\"M15 8V2\" /> <path d=\"M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z\" />", "server": "<rect width=\"20\" height=\"8\" x=\"2\" y=\"2\" rx=\"2\" ry=\"2\" /> <rect width=\"20\" height=\"8\" x=\"2\" y=\"14\" rx=\"2\" ry=\"2\" /> <line x1=\"6\" x2=\"6.01\" y1=\"6\" y2=\"6\" /> <line x1=\"6\" x2=\"6.01\" y1=\"18\" y2=\"18\" />"};</script>
+<script>
+(function(){
+const I = window.ICONES, app = document.getElementById('app');
+const ic = n => `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n] || I.wrench}</svg></span>`;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lg = f => 'assets/logos/' + f;
+const gen = n => `<span class="gen">${ic(n || 'wrench')}</span>`;
+const logo = f => f ? `<img src="${lg(f)}" alt="">` : gen();
+
+// Les logiciels métiers, rangés par famille. Clé d'un logiciel = famille + nom (Excel peut servir en compta et en paie).
+const CATS = [
+  {id:'erp', t:'ERP', s:'Le logiciel qui relie achats, stocks, ventes et comptabilité', tools:[['SAP','sap.svg'],['Microsoft Dynamics','dynamics.svg'],['Odoo','odoo.svg'],['Sage X3','sage.png']]},
+  {id:'compta', t:'Gestion et comptabilité', s:'Factures, comptabilité, trésorerie', tools:[['Sage','sage.png'],['QuickBooks','quickbooks.png'],['Excel','excel.svg'],['Google Sheets','sheets.svg']]},
+  {id:'sirh', t:'RH et paie (SIRH)', s:'Dossiers du personnel, congés, paie', tools:[['Sage Paie','sage.png'],['Odoo RH','odoo.svg'],['Excel','excel.svg']]},
+  {id:'crm', t:'CRM', s:'Suivi des clients et des ventes', tools:[['Salesforce','salesforce.png'],['HubSpot','hubspot.png'],['Zoho','zoho.svg'],['Pipedrive','pipedrive.png'],['Odoo CRM','odoo.svg']]}
+];
+const ESPACES = [['Microsoft 365','microsoft.svg','Outlook, Teams, SharePoint'],['Google Workspace','googleworkspace.svg','Gmail, Drive, Meet'],['Autre','','Précisez-le ensuite'],['Aucun','','Pas d\'outil commun pour l\'instant']];
+const ADMINS = [['nous','users','Nous, en interne'],['prestataire','briefcase','Un prestataire'],['nsp','info','Je ne sais pas']];
+const RESS = [['cloud','cloud','Tout est en ligne (cloud)','Logiciels et fichiers accessibles par internet'],['local','server','Tout est sur notre réseau local','Serveurs ou ordinateurs dans nos locaux'],['mixte','network','Un peu des deux','Une partie en ligne, une partie en local']];
+const VPN = [['oui','check','Oui'],['non','x','Non'],['etude','compass','À étudier']];
+const RESEAUX = [['Facebook','facebook.png'],['Instagram','instagram.png'],['LinkedIn','linkedin.png'],['TikTok','tiktok.svg'],['YouTube','youtube.svg']];
+const TIERS = [['Google Drive','drive.svg'],['SharePoint','microsoftsharepoint.svg'],['OneDrive','microsoftonedrive.svg'],['Dropbox','dropbox.svg'],['Notion','notion.png'],['Canva','canva.png'],['Figma','figma.svg'],['Calendly','calendly.svg'],['DocuSign','docusign.png'],['Zendesk','zendesk.svg'],['Mailchimp','mailchimp.svg'],['Shopify','shopify.svg'],['WooCommerce','woocommerce.svg'],['Power BI','powerbi.png'],['Wave','wave.png'],['Orange Money','orange.svg'],['MTN MoMo','mtn.png']];
+const CANAUX = [['WhatsApp','whatsapp.svg'],['Telegram','telegram.png'],['Email','gmail.svg'],['Slack','slack.png'],['Teams','teams.png']];
+const ROLES = [['interne','building-2','Équipe informatique interne','Vous travaillez dans l\'entreprise'],['prestataire','briefcase','Prestataire','Vous assurez l\'informatique pour elle'],['integrateur','workflow','Intégrateur','Vous installez ou paramétrez ses logiciels']];
+// Même question, mêmes quatre niveaux que dans l'ancien diagnostic unique (déplacée ici le 2/12/26).
+const NIV_ACCES = ['Sans règle', 'Chacun fait attention de son côté', 'Un compte et des droits par personne', 'Des accès revus régulièrement'];
+const EXIG = [['oui','file-text','Oui, je peux les envoyer'],['non','x','Non'],['encours','pencil-line','En cours']];
+
+const q = new URLSearchParams(location.search);
+const st = { entreprise: (q.get('entreprise') || '').slice(0, 120), nom:'', fonction:'', email:'', tel:'', role:null, contact: (q.get('contact') || '').slice(0, 120),
+  outils:{}, autres:{}, aucunLogiciel:false, espace:null, espaceAutre:'', admin:null, ress:null, vpn:null,
+  reseaux:[], tiers:[], canaux:[], ajouts:{reseaux:[], tiers:[]}, acces:null, exig:null, remarques:'' };
+const ENVOYE_PAR = st.contact;
+const ETAPES = ['accueil','vous','metiers','espace','ressources','canaux','securite','recap','fin'];
+const NOMS = {vous:'Vous et l\'entreprise', metiers:'Outils métiers', espace:'Espace de travail', ressources:'Accès aux ressources', canaux:'Autres outils et canaux', securite:'Accès et sécurité', recap:'Récapitulatif'};
+const ICS = {vous:'user', metiers:'layers', espace:'briefcase', ressources:'network', canaux:'message-circle', securite:'shield-check', recap:'clipboard-list'};
+let cur = 0;
+const tick = `<span class="tick">${ic('check')}</span>`;
+const sel = ok => ok ? ' sel' : '';
+const tete = (m, lede) => `<div class="q-ic">${ic(ICS[m])}</div><h2>${NOMS[m]}</h2><p class="lede">${lede}</p>`;
+const carteRow = (attr, val, icone, t, actif, s) => `<button class="card row-card${sel(actif)}" data-${attr}="${val}">${tick}<div class="chip">${ic(icone)}</div><span class="tx"><span class="t">${t}</span>${s ? `<span class="s" style="display:block">${s}</span>` : ''}</span></button>`;
+
+// Logiciels choisis, dans l'ordre des familles : [clé, nom, logo, famille]
+function choisis(){
+  const l = [];
+  CATS.forEach(c => { c.tools.forEach(t => { const k = c.id + ':' + t[0]; if (st.outils[k]) l.push([k, t[0], t[1], c]); }); (st.autres[c.id] || []).forEach(n => { const k = c.id + ':' + n; if (st.outils[k]) l.push([k, n, '', c]); }); });
+  return l;
+}
+const API = [['oui','Oui'],['non','Non'],['nsp','Je ne sais pas']], HEB = [['cloud','En ligne (cloud)'],['local','Installé en local']];
+const LIB = { api: Object.fromEntries(API), heb: Object.fromEntries(HEB) };
+function details(){
+  const l = choisis(); if (!l.length) return '';
+  return `<p class="det-h">Pour chaque logiciel choisi<small>Une API ou un serveur MCP permet à vos Experts de lire et d'écrire dans le logiciel sans passer par l'écran.</small></p>` +
+    l.map(([k, n, f, c]) => { const o = st.outils[k];
+      const seg = (champ, opts, lab) => `<div class="seg-w"><label>${lab}</label><div class="seg">${opts.map(([v, t]) => `<button class="${o[champ] === v ? 'on' : ''}" data-seg="${esc(k)}" data-champ="${champ}" data-v="${v}">${t}</button>`).join('')}</div></div>`;
+      return `<div class="det" data-det="${esc(k)}"><div class="det-n">${f ? `<img src="${lg(f)}" alt="">` : gen()}<span>${esc(n)}<small>${c.t}</small></span></div>${seg('api', API, 'API ou MCP ?')}${seg('heb', HEB, 'Hébergement')}</div>`; }).join('');
+}
+const listeLogos = (cle, base, ajouts, attr) => base.map(t => `<button class="logo-b${st[cle].includes(t[0]) ? ' on' : ''}" data-${attr}="${esc(t[0])}"><img src="${lg(t[1])}" alt="">${t[0]}</button>`).join('') + ajouts.map(n => `<button class="logo-b${st[cle].includes(n) ? ' on' : ''}" data-${attr}="${esc(n)}">${gen()}${esc(n)}</button>`).join('');
+
+const ecrans = {
+accueil(){ return `<section class="screen on"><div class="hero" style="margin:0 -20px;padding-left:20px;padding-right:20px"><div class="wrap" style="padding:0;position:relative;z-index:1">
+  <div class="eyebrow">Diagnostic technique, par Yelema</div>
+  <h1>Décrivez vos <em>outils et vos accès</em>.</h1>
+  <p>Ce diagnostic s'adresse à l'équipe informatique de l'entreprise ou à son prestataire. Vos réponses nous disent comment brancher les Experts IA sur vos logiciels, en respectant vos règles de sécurité.</p>
+  ${ENVOYE_PAR ? `<div class="envoye">${ic('mail')}<span>Transmis par <b>${esc(ENVOYE_PAR)}</b>${st.entreprise ? `, ${esc(st.entreprise)}` : ''}</span></div>` : ''}
+  <div class="perks"><span>${ic('timer')}5 minutes</span><span>${ic('list-checks')}Un écran par sujet</span><span>${ic('lock')}Aucun mot de passe demandé</span></div>
+  <button class="btn btn-p btn-big" data-a="suiv">Commencer ${ic('arrow-right')}</button></div></div>
+  <div class="etapes"><div class="etape"><div class="chip">${ic('layers')}</div><b>Vos logiciels</b><p>ERP, comptabilité, paie, CRM : ce qui se connecte et où ils sont installés.</p></div>
+  <div class="etape"><div class="chip">${ic('network')}</div><b>Vos accès</b><p>Espace de travail, réseau local, accès à distance.</p></div>
+  <div class="etape"><div class="chip">${ic('shield-check')}</div><b>Votre sécurité</b><p>La gestion des droits et les règles que nous devons respecter.</p></div></div></section>`; },
+
+vous(){ return `<section class="screen on">${tete('vous', 'Qui remplit ce diagnostic, et pour quelle entreprise.')}
+  <div class="form">
+  <div class="fld full" data-f="entreprise"><label for="entreprise">Entreprise</label><input id="entreprise" value="${esc(st.entreprise)}" autocomplete="organization" placeholder="Nom de l'entreprise cliente"></div>
+  <div class="fld"><label for="nom">Votre nom</label><input id="nom" value="${esc(st.nom)}" placeholder="Prénom et nom" autocomplete="name"></div>
+  <div class="fld"><label for="fonction">Votre fonction</label><input id="fonction" value="${esc(st.fonction)}" placeholder="Responsable informatique" autocomplete="organization-title"></div>
+  <div class="fld"><label for="email">Email</label><input id="email" type="email" value="${esc(st.email)}" autocomplete="email" placeholder="nom@entreprise.ci"></div>
+  <div class="fld"><label for="tel">Téléphone</label><input id="tel" type="tel" value="${esc(st.tel)}" placeholder="+225 07 00 00 00 00" autocomplete="tel"></div>
+  </div>
+  <div class="sub">Vous êtes</div>
+  <div class="cards c3" id="role">${ROLES.map(r => carteRow('role', r[0], r[1], r[2], st.role === r[0], r[3])).join('')}</div>
+  <div class="sub">Qui vous a transmis ce diagnostic ? <small>Facultatif. Le nom de la personne côté métier ou direction, pour rapprocher vos réponses des siennes.</small></div>
+  <div class="fld" style="max-width:560px"><label for="contact">Nom de votre contact</label><input id="contact" value="${esc(st.contact)}" placeholder="Prénom et nom"></div></section>`; },
+
+metiers(){ return `<section class="screen on">${tete('metiers', 'Touchez les logiciels que l\'entreprise utilise, puis dites pour chacun s\'il a une API et où il est installé.')}
+  ${CATS.map(c => `<div class="cat"><div class="cat-h"><b>${c.t}</b><span>${c.s}</span></div>
+    <div class="logos">${c.tools.map(t => { const k = c.id + ':' + t[0]; return `<button class="logo-b${st.outils[k] ? ' on' : ''}" data-tool="${esc(k)}">${logo(t[1])}${t[0]}</button>`; }).join('')}${(st.autres[c.id] || []).map(n => { const k = c.id + ':' + n; return `<button class="logo-b${st.outils[k] ? ' on' : ''}" data-tool="${esc(k)}">${gen()}${esc(n)}</button>`; }).join('')}</div>
+    <div class="addrow small"><input class="mini-in" data-autre="${c.id}" placeholder="Autre : saisissez son nom"><button class="btn btn-g" style="padding:10px 18px" data-a="addtool" data-cat="${c.id}">${ic('plus')}Ajouter</button></div></div>`).join('')}
+  <div class="aucun"><button class="logo-b${st.aucunLogiciel ? ' on' : ''}" data-a="aucun">${gen('x')}Aucun de ces logiciels pour l'instant</button></div>
+  <div class="details" id="details">${details()}</div></section>`; },
+
+espace(){ return `<section class="screen on">${tete('espace', 'La suite bureautique de l\'entreprise : messagerie, agenda, documents partagés.')}
+  <div class="cards c4" id="esp">${ESPACES.map(m => `<button class="card${sel(st.espace === m[0])}" data-esp="${m[0]}">${tick}<div class="lg">${m[1] ? `<img src="${lg(m[1])}" alt="">` : ic(m[0] === 'Aucun' ? 'x' : 'mail')}</div><span class="t">${m[0]}</span><span class="s">${m[2]}</span></button>`).join('')}</div>
+  <div class="reveal${st.espace === 'Autre' ? ' on' : ''}" id="espautre"><input class="mini-in" id="espautre-in" placeholder="Lequel ?" value="${esc(st.espaceAutre)}"></div>
+  <div id="adminbox" class="reveal${st.espace && st.espace !== 'Aucun' ? ' on' : ''}"><div class="sub">Qui détient les droits d'administration ?</div>
+  <div class="cards c3" id="adm">${ADMINS.map(a => carteRow('adm', a[0], a[1], a[2], st.admin === a[0])).join('')}</div></div></section>`; },
+
+ressources(){ return `<section class="screen on">${tete('ressources', 'Où se trouvent les logiciels et les fichiers que vos Experts devront consulter.')}
+  <div class="cards c3" id="ress">${RESS.map(r => carteRow('ress', r[0], r[1], r[2], st.ress === r[0], r[3])).join('')}</div>
+  <div class="reveal${st.ress === 'local' || st.ress === 'mixte' ? ' on' : ''}" id="vpnbox"><div class="sub">Peut-on ouvrir un accès à distance par VPN ou par proxy ? <small>Un accès limité aux seules ressources utiles, que vous pouvez couper à tout moment.</small></div>
+  <div class="cards c3" id="vpn">${VPN.map(v => carteRow('vpn', v[0], v[1], v[2], st.vpn === v[0])).join('')}</div></div>
+  <div class="note-i">${ic('info')}<span><b>Yelema n'installe jamais son logiciel sur vos propres serveurs.</b> Vos Experts se connectent à vos outils à distance, avec les seuls accès que vous leur ouvrez.</span></div></section>`; },
+
+canaux(){ return `<section class="screen on">${tete('canaux', 'Les autres outils de l\'entreprise, et les canaux par lesquels vos équipes échangent.')}
+  <div class="sub">Réseaux sociaux de l'entreprise <small>Facultatif</small></div>
+  <div class="logos" id="res">${listeLogos('reseaux', RESEAUX, st.ajouts.reseaux, 'res')}</div>
+  <div class="addrow"><input class="mini-in" data-ajout="reseaux" placeholder="Un autre réseau ?"><button class="btn btn-g" style="padding:10px 18px" data-a="ajout" data-liste="reseaux">${ic('plus')}Ajouter</button></div>
+  <div class="sub">Outils tiers <small>Facultatif. Stockage, signature, paiement, tableaux de bord...</small></div>
+  <div class="logos" id="tie">${listeLogos('tiers', TIERS, st.ajouts.tiers, 'tie')}</div>
+  <div class="addrow"><input class="mini-in" data-ajout="tiers" placeholder="Un autre outil ?"><button class="btn btn-g" style="padding:10px 18px" data-a="ajout" data-liste="tiers">${ic('plus')}Ajouter</button></div>
+  <div class="sub">Canaux de communication utilisés <small>Plusieurs choix possibles</small></div>
+  <div class="logos" id="can">${listeLogos('canaux', CANAUX, [], 'can')}</div></section>`; },
+
+securite(){ return `<section class="screen on">${tete('securite', 'Comment l\'entreprise protège ses outils et ses informations.')}
+  <div class="sub">Comment gérez-vous les accès aux outils et aux informations ?</div>
+  <div class="cards c4" id="acc">${NIV_ACCES.map((r, i) => `<button class="card${sel(st.acces === i)}" data-acc="${i}">${tick}<span class="dots">${[0,1,2,3].map(j => `<i class="${j <= i ? 'f' : ''}"></i>`).join('')}</span><span class="t">${r}</span></button>`).join('')}</div>
+  <div class="sub">Avez-vous des exigences de sécurité écrites que nous devons respecter ?</div>
+  <div class="cards c3" id="exi">${EXIG.map(e => carteRow('exi', e[0], e[1], e[2], st.exig === e[0])).join('')}</div>
+  <div class="sub">Vos points d'attention <small>Facultatif. Une crainte, une contrainte, une question à nous poser.</small></div>
+  <div class="fld"><label for="remarques">Vos remarques</label><textarea id="remarques" rows="4" placeholder="Par exemple : aucune donnée de paie ne doit sortir du pays, la double authentification est obligatoire...">${esc(st.remarques)}</textarea></div></section>`; },
+
+recap(){ const r = resume();
+  return `<section class="screen on">${tete('recap', 'Relisez vos réponses avant de les envoyer. Chaque rubrique se modifie en un clic.')}
+  <div class="recap">${r.map(([m, lignes]) => `<div class="rc"><div class="rc-h"><span class="chip">${ic(ICS[m])}</span><b>${NOMS[m]}</b><button data-go="${ETAPES.indexOf(m)}">${ic('pencil-line')}Modifier</button></div>
+    <dl>${lignes.map(([k, v]) => `<dt>${k}</dt><dd>${v ? esc(v) : '<span style="color:var(--grey2)">Non renseigné</span>'}</dd>`).join('')}</dl></div>`).join('')}</div></section>`; },
+
+fin(){ return `<section class="screen on"><div class="done"><div class="ok">${ic('check')}</div><div class="eyebrow">Merci ${esc(st.nom.split(' ')[0] || '')}</div><h2>C'est envoyé</h2>
+  <p class="lede">Nous préparons l'installation des Experts IA chez ${esc(st.entreprise)} à partir de vos réponses.</p>
+  <div class="next"><div class="etape"><div class="chip">${ic('search')}</div><b>La lecture</b><p>Notre équipe technique relit votre diagnostic.</p></div>
+  <div class="etape"><div class="chip">${ic('mail')}</div><b>Les précisions</b><p>Si un point reste ouvert, nous vous écrivons à ${esc(st.email)}.</p></div>
+  <div class="etape"><div class="chip">${ic('rocket')}</div><b>L'installation</b><p>Nous préparons avec vous les accès utiles avant la séance.</p></div></div>
+  <p class="legend" id="envoi-note"></p></div></section>`; }
+};
+
+const lab = (liste, v) => { const x = liste.find(y => y[0] === v); return x ? x[2] : ''; };
+function resume(){
+  const logs = choisis().map(([k, n, f, c]) => { const o = st.outils[k]; return [n + ', ' + c.t, ['API ou MCP : ' + (LIB.api[o.api] || '?'), LIB.heb[o.heb] || '?'].join(', ')]; });
+  return [
+    ['vous', [['Entreprise', st.entreprise], ['Rempli par', [st.nom, st.fonction].filter(Boolean).join(', ')], ['Email', st.email], ['Téléphone', st.tel], ['Vous êtes', lab(ROLES, st.role)], ['Contact métier', st.contact]]],
+    ['metiers', logs.length ? logs : [['Logiciels métiers', st.aucunLogiciel ? 'Aucun pour l\'instant' : '']]],
+    ['espace', [['Espace de travail', st.espace === 'Autre' ? 'Autre : ' + st.espaceAutre : st.espace], ['Droits d\'administration', st.espace === 'Aucun' ? 'Sans objet' : lab(ADMINS, st.admin)]]],
+    ['ressources', [['Ressources', lab(RESS, st.ress)], ['Accès VPN ou proxy', st.ress === 'cloud' ? 'Sans objet' : lab(VPN, st.vpn)]]],
+    ['canaux', [['Réseaux sociaux', st.reseaux.join(', ')], ['Outils tiers', st.tiers.join(', ')], ['Canaux', st.canaux.join(', ')]]],
+    ['securite', [['Gestion des accès', st.acces == null ? '' : NIV_ACCES[st.acces]], ['Exigences écrites', lab(EXIG, st.exig)], ['Remarques', st.remarques]]]
+  ];
+}
+
+function titreEtape(){ const m = ETAPES[cur]; return cur > 0 && cur < ETAPES.length - 1 ? `Étape ${cur} sur ${ETAPES.length - 2}` : ''; }
+function nav(){
+  if (cur === 0 || cur === ETAPES.length - 1) return '';
+  const dernier = cur === ETAPES.length - 2;
+  return `<div class="err" id="err" role="alert"></div><div class="nav"><button class="btn btn-g" data-a="prec">${ic('arrow-left')}Retour</button><button class="btn btn-p" data-a="${dernier ? 'envoyer' : 'suiv'}" id="go">${dernier ? 'Envoyer' : 'Continuer'}${ic(dernier ? 'send' : 'arrow-right')}</button></div>`;
+}
+function rendre(){
+  app.innerHTML = ecrans[ETAPES[cur]]();
+  const sc = app.querySelector('.screen'); if (cur > 0 && cur < ETAPES.length - 1) sc.insertAdjacentHTML('beforeend', nav());
+  document.getElementById('bar').style.width = (cur === ETAPES.length - 1 ? 100 : Math.round(cur / (ETAPES.length - 2) * 100)) + '%';
+  document.getElementById('stepn').textContent = titreEtape();
+  window.scrollTo({top:0});
+}
+function lire(){
+  const g = id => { const e = document.getElementById(id); return e ? e.value.trim() : null; };
+  const m = ETAPES[cur];
+  if (m === 'vous') { st.entreprise = g('entreprise'); st.nom = g('nom'); st.fonction = g('fonction'); st.email = g('email'); st.tel = g('tel'); st.contact = g('contact'); }
+  if (m === 'espace') { const a = g('espautre-in'); if (a !== null) st.espaceAutre = a; }
+  if (m === 'securite') st.remarques = g('remarques') || '';
+}
+function marquer(id, mal){ const e = document.getElementById(id); if (e) e.closest('.fld').classList.toggle('bad', mal); return mal; }
+function verifier(){
+  lire(); const m = ETAPES[cur]; let msg = '';
+  if (m === 'vous') {
+    const b = [marquer('entreprise', !st.entreprise), marquer('nom', !st.nom), marquer('fonction', !st.fonction), marquer('email', !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.email)), marquer('tel', st.tel.replace(/\D/g, '').length < 8)];
+    if (b.some(Boolean)) msg = 'Complétez les champs en rouge : entreprise, nom, fonction, une adresse email valide et un numéro de téléphone.';
+    else if (!st.role) msg = 'Dites-nous si vous êtes l\'équipe interne, un prestataire ou un intégrateur.';
+  }
+  if (m === 'metiers') {
+    const l = choisis();
+    if (!l.length && !st.aucunLogiciel) msg = 'Touchez au moins un logiciel, ou « Aucun de ces logiciels pour l\'instant ».';
+    else { const manque = l.filter(([k]) => !st.outils[k].api || !st.outils[k].heb);
+      app.querySelectorAll('.det').forEach(d => d.classList.toggle('manque', manque.some(([k]) => k === d.dataset.det)));
+      if (manque.length) { msg = manque.length > 1 ? `Répondez aux deux questions pour les ${manque.length} logiciels en rouge.` : `Répondez aux deux questions pour ${manque[0][1]}.`; app.querySelector('.det.manque').scrollIntoView({behavior:'smooth', block:'center'}); } }
+  }
+  if (m === 'espace') { if (!st.espace) msg = 'Choisissez votre espace de travail.'; else if (st.espace === 'Autre' && !st.espaceAutre) msg = 'Précisez votre espace de travail.'; else if (st.espace !== 'Aucun' && !st.admin) msg = 'Dites-nous qui détient les droits d\'administration.'; }
+  if (m === 'ressources') { if (!st.ress) msg = 'Dites-nous où se trouvent vos ressources.'; else if (st.ress !== 'cloud' && !st.vpn) msg = 'Répondez à la question sur l\'accès à distance.'; }
+  if (m === 'canaux' && !st.canaux.length) msg = 'Choisissez au moins un canal de communication.';
+  if (m === 'securite') { if (st.acces == null) msg = 'Dites-nous comment vous gérez les accès.'; else if (!st.exig) msg = 'Répondez à la question sur les exigences de sécurité.'; }
+  const e = document.getElementById('err'); if (e) e.textContent = msg; return !msg;
+}
+function charge(){
+  const c = { _subject: 'Diagnostic technique : ' + st.entreprise, _template: 'table', _captcha: 'false', Page: 'Diagnostic technique (leslita06)' };
+  resume().forEach(([m, lignes]) => lignes.forEach(([k, v]) => { c[(m === 'metiers' ? 'Logiciel : ' : '') + k] = v || ''; }));
+  delete c['Email']; c.email = st.email; // champ « email » : FormSubmit s'en sert comme adresse de réponse
+  return c;
+}
+function envoyer(b){
+  const c = charge(); b.disabled = true; b.textContent = 'Envoi en cours…';
+  const fini = (ok) => { cur = ETAPES.length - 1; rendre(); const n = document.getElementById('envoi-note'); if (!ok && n) { const corps = Object.entries(c).filter(([k]) => k[0] !== '_' && k !== 'Page').map(([k, v]) => v ? k + ' : ' + v : '').filter(Boolean).join('\n'); n.innerHTML = 'L\'envoi automatique a échoué. <a href="mailto:contact@yelema.ai?subject=' + encodeURIComponent(c._subject) + '&body=' + encodeURIComponent(corps) + '" style="color:var(--violet-deep);font-weight:600">Envoyez-nous vos réponses par email</a>.'; } };
+  const tir = () => fetch('https://formsubmit.co/ajax/contact@yelema.ai', { method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(c) })
+    .then(r => r.json()).then(x => { if (String(x && x.success) !== 'true') throw 0; });
+  tir().catch(() => new Promise(r => setTimeout(r, 1500)).then(tir)).then(() => fini(true)).catch(() => fini(false));
+}
+function bascule(liste, v){ const i = liste.indexOf(v); i < 0 ? liste.push(v) : liste.splice(i, 1); return i < 0; }
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset, a = d.a, err = document.getElementById('err'); if (err) err.textContent = '';
+  if (a === 'prec') { lire(); cur = Math.max(0, cur - 1); return rendre(); }
+  if (a === 'suiv') { if (cur === 0 || verifier()) { cur++; rendre(); } return; }
+  if (a === 'envoyer') return envoyer(b);
+  if (d.go) { cur = +d.go; return rendre(); }
+  if (a === 'addtool') { const i = app.querySelector(`[data-autre="${d.cat}"]`), v = i.value.trim(); if (!v) return; const l = st.autres[d.cat] = st.autres[d.cat] || []; if (!l.includes(v)) l.push(v); st.outils[d.cat + ':' + v] = st.outils[d.cat + ':' + v] || {}; st.aucunLogiciel = false; const y = window.scrollY; rendre(); window.scrollTo({top:y}); return; }
+  if (a === 'aucun') { st.aucunLogiciel = !st.aucunLogiciel; if (st.aucunLogiciel) st.outils = {}; const y = window.scrollY; rendre(); window.scrollTo({top:y}); return; }
+  if (a === 'ajout') { const i = app.querySelector(`[data-ajout="${d.liste}"]`), v = i.value.trim(); if (!v) return; if (!st.ajouts[d.liste].includes(v)) st.ajouts[d.liste].push(v); if (!st[d.liste].includes(v)) st[d.liste].push(v); const y = window.scrollY; rendre(); window.scrollTo({top:y}); return; }
+  if (d.tool) { const k = d.tool; if (st.outils[k]) delete st.outils[k]; else { st.outils[k] = {}; st.aucunLogiciel = false; app.querySelector('[data-a=aucun]').classList.remove('on'); } b.classList.toggle('on', !!st.outils[k]); document.getElementById('details').innerHTML = details(); return; }
+  if (d.seg) { st.outils[d.seg][d.champ] = d.v; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); const o = st.outils[d.seg]; if (o.api && o.heb) b.closest('.det').classList.remove('manque'); return; }
+  const un = (cle, val, groupe) => { st[cle] = val; app.querySelectorAll(groupe + ' .card').forEach(c => c.classList.toggle('sel', c === b)); };
+  if (d.role) return un('role', d.role, '#role');
+  if (d.esp) { un('espace', d.esp, '#esp'); document.getElementById('espautre').classList.toggle('on', d.esp === 'Autre'); document.getElementById('adminbox').classList.toggle('on', d.esp !== 'Aucun'); return; }
+  if (d.adm) return un('admin', d.adm, '#adm');
+  if (d.ress) { un('ress', d.ress, '#ress'); document.getElementById('vpnbox').classList.toggle('on', d.ress !== 'cloud'); return; }
+  if (d.vpn) return un('vpn', d.vpn, '#vpn');
+  if (d.acc !== undefined) return un('acces', +d.acc, '#acc');
+  if (d.exi) return un('exig', d.exi, '#exi');
+  if (d.res) return b.classList.toggle('on', bascule(st.reseaux, d.res));
+  if (d.tie) return b.classList.toggle('on', bascule(st.tiers, d.tie));
+  if (d.can) return b.classList.toggle('on', bascule(st.canaux, d.can));
+});
+app.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+  const t = e.target; e.preventDefault();
+  if (t.dataset.autre) return app.querySelector(`[data-a=addtool][data-cat="${t.dataset.autre}"]`).click();
+  if (t.dataset.ajout) return app.querySelector(`[data-a=ajout][data-liste="${t.dataset.ajout}"]`).click();
+  const go = document.getElementById('go'); if (go) go.click();
+});
+rendre();
+})();
+</script>
+</body>
+</html>
